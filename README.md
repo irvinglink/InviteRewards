@@ -22,7 +22,9 @@
 
 ## ✨ Key Features
 
-- **In-game reward editor**: points, items, actions and milestones, no files to edit
+- **In-game editor**: invite types, rewards and codes, no files to edit
+- **Import** 💎: write types and rewards in a file, or let an AI do it, and load them with a command
+- **Codes for streamers** 💎: give a custom code to the players you choose
 - **Two sides per reward**: one for the inviter and one for the invited player
 - **Milestones** for inviters (5 invites, 10 invites...)
 - **Pending rewards**: offline players get theirs from a menu when they come back
@@ -40,12 +42,13 @@
 | :--- | :--- | :--- |
 | Invite types | 1 (`default`) | Unlimited (Streamer, YouTuber, custom...) |
 | Database | SQLite | SQLite, YAML, MySQL, MariaDB |
-| Networks | — | Shared data, global and per-server rewards |
+| Networks | — | Shared data, global and per-server types and rewards |
 | Actions | Messages, sounds, commands | + Titles, action bars, animated particles, broadcasts |
 | Milestones | Up to 3 | Unlimited |
 | Leaderboard | Chat | Menu or chat |
 | PlaceholderAPI | — | ✅ |
 | Manual codes | — | ✅ |
+| Import types and rewards from a file | — | ✅ |
 | Anti-alt | IP check + account limit | IP check + account limit |
 
 ---
@@ -60,22 +63,60 @@
 
 1. Put the `.jar` in the `/plugins` folder. Use only one edition.
 2. Restart the server.
-3. Open the reward editor with `/inviterewards rewards`.
+3. Open the editor with `/inviterewards gui`.
 
 ---
 
-## 🎁 Reward Editor
+## 🎁 In-game Editor
 
-`/inviterewards rewards` opens a menu with every reward. Inside each one:
+`/inviterewards gui` opens the invite types, and everything else is inside them: **invite type → rewards and codes**. If you close a menu by accident, the same command continues where you left off.
+
+### Invite types
+
+Each one says how its codes work: automatic or manual, their format, who can have one and whether they can be claimed. Free has one type. With Premium 💎 you can create and delete as many as you want, e.g. *YouTuber*, for the **whole network** or a **single server**.
+
+In the lists: left click to edit, right click to enable or disable, and the drop key (`Q`) to delete. It always asks before deleting.
+
+### Player codes 💎
+
+In a type with **manual** codes, the **Player codes** button shows the ones you gave. To give one to a streamer, click **Create code**, choose the player (or write their name) and type the code.
+
+New types come with their permissions already set, and you can change or remove them in the menu:
+
+- `inviterewards.type.<type>`: to have a code. The player must be connected and have it when you give them the code
+- `inviterewards.code.create.<type>`: to create codes of that type
+
+A new type with **automatic** codes does not ask for the first one, so every player gets a code.
+
+### Rewards
+
+The **Rewards** button of a type shows what its codes give, and creates new ones already linked to it. Inside each reward:
 
 - **Inviter**: points, items and actions for the owner of the code, and their **milestones**
 - **Invited**: points, items and actions for the player who claims it
-- **Invite type**, icon and name, and whether it is enabled
+- **Invite type**, to move it to another one or use it with all of them
+- **Icon** and name, and whether it is enabled
 - **Scope** 💎: the whole network or a single server
+
+**Duplicate** (or shift + left click in the list) makes a copy with everything inside, named `<name> - Copy`. Choose another invite type for it and save. A warning appears while both give the same with the same type, because players would receive both.
+
+Use **Preview** in the list of actions to see them all as the player will. Only you see it, and no points, items or commands are given.
 
 When you add an action, a clickable list appears in chat with every action and placeholder, and `Tab` completes them.
 
-Rewards are stored in the database. Rewards that older versions kept in `config.yml` are moved automatically, and the previous file is saved as a backup.
+Rewards and invite types are stored in the database. The ones that older versions kept in `config.yml` are moved automatically, and the previous file is saved as a backup.
+
+### Import from a file (or from an AI) 💎
+
+Invite types and rewards can also be written in a file, which is faster when there are many:
+
+1. Open `plugins/InviteRewards/imports/example.yml`. It explains the whole format
+2. Send it to an AI, tell it what you want, and save its answer in the same folder, e.g. `youtubers.yml`
+3. Run `/inviterewards import youtubers`
+
+The file is checked first. If something is wrong, the command says where and **nothing is imported**. Read the `[console]` commands before importing a file you did not write: they run with every permission.
+
+If a type already exists, nothing changes unless you add `replace`. Then its settings are replaced, and also its rewards when the file has some for it. The codes of the players are kept, but rewards that were pending from the old ones are lost.
 
 ---
 
@@ -156,12 +197,13 @@ Actions with the previous format (`[particle] FLAME|20|0.5|0`) still work.
 | Command | Description |
 | :--- | :--- |
 | `/inviterewards help` | Show the help |
-| `/inviterewards rewards` | Create and edit rewards |
+| `/inviterewards gui` | Configure invite types, rewards and codes |
 | `/inviterewards reload <config\|lang\|menu\|all>` | Reload the files |
 | `/inviterewards data info <player>` | View the data of a player |
 | `/inviterewards data reset rewards <player>` | Delete their pending rewards |
 | `/inviterewards data reset claims <player>` | Delete the codes they claimed |
 | `/inviterewards data reset player <player>` | Delete all their data |
+| `/inviterewards import <file> [replace]` 💎 | Import invite types and rewards |
 | `/inviterewards code create <type> <player> <code>` 💎 | Create a manual code |
 | `/inviterewards code delete <type> <code>` 💎 | Delete a code |
 | `/inviterewards code list <player>` 💎 | List the codes of a player |
@@ -202,12 +244,13 @@ Only in the actions of a reward:
 
 | File | Content |
 | :--- | :--- |
-| `config.yml` | Database, invite types, claims, anti-alt, leaderboard, network 💎 |
+| `config.yml` | Database, claims, anti-alt, leaderboard, network 💎 |
 | `lang.yml` | Messages |
-| `rewards_editor.yml` | Texts of the reward editor and the action list |
+| `rewards_editor.yml` | Texts of the editor of invite types, rewards and codes, and the action list |
 | `pending_rewards_menu.yml` | Pending rewards menu |
 | `leaderboard_menu.yml` 💎 | Leaderboard menu |
 | `particle_editor.yml` 💎 | Particle editor |
+| `imports/` 💎 | Files for `/inviterewards import`, with an example |
 
 ### Claims and anti-alt
 
@@ -245,7 +288,7 @@ network:
 
 4. Forward the real IP of the players, or the anti-alt cannot work. With BungeeCord: `ip_forward: true` in its `config.yml` and `bungeecord: true` in every `spigot.yml`.
 
-Players, codes and points are shared. Rewards can be global or belong to one server, and those wait until the player joins it.
+Players, codes and points are shared. Invite types and rewards can be global or belong to one server. A reward of another server waits until the player joins it.
 
 ---
 

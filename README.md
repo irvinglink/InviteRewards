@@ -24,7 +24,7 @@
 
 - **In-game editor**: invite types, rewards and codes, no files to edit
 - **Import** 💎: write types and rewards in a file, or let an AI do it, and load them with a command
-- **Codes for streamers** 💎: give a custom code to the players you choose
+- **Custom codes** 💎: give a custom code to the players you choose
 - **Two sides per reward**: one for the inviter and one for the invited player
 - **Milestones** for inviters (5 invites, 10 invites...)
 - **Pending rewards**: offline players get theirs from a menu when they come back
@@ -40,7 +40,7 @@
 
 | Feature | Free 🆓 | Premium 💎 |
 | :--- | :--- | :--- |
-| Invite types | 1 (`default`) | Unlimited (Streamer, YouTuber, custom...) |
+| Invite types | 1 (`default`) | Unlimited (Streamer, Events, custom...) |
 | Database | SQLite | SQLite, YAML, MySQL, MariaDB |
 | Networks | — | Shared data, global and per-server types and rewards |
 | Actions | Messages, sounds, commands | + Titles, action bars, animated particles, broadcasts |

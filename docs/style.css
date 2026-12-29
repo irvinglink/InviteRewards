@@ -32,8 +32,9 @@ kbd { font: 12px var(--mono); border: 1px solid var(--line); border-radius: 4px;
 .outside:hover { color: var(--accent) }
 #theme-button, #menu-button { padding: 9px; border-radius: 8px }
 #theme-button { border: 1px solid var(--line); color: var(--accent) }
+#theme-button svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; shape-rendering: auto }
 #theme-button:hover, #menu-button:hover { background: var(--raised) }
-#menu-button, [data-theme="night"] .sun, [data-theme="day"] .moon { display: none }
+#menu-button, [data-theme="night"] #theme-button .sun, [data-theme="day"] #theme-button .moon { display: none }
 
 .layout { display: grid; grid-template-columns: 284px minmax(0, 1fr) 250px; max-width: 1480px; margin: auto }
 #menu, #contents { position: sticky; top: var(--top); align-self: start; height: calc(100vh - var(--top)); overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--line) transparent }

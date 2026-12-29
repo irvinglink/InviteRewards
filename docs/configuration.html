@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="night">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configuration · InviteRewards</title>
+<meta name="description" content="The files are in plugins/InviteRewards/. See the list of files.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;500;600;700&family=Pixelify+Sans:wght@600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || 'night' } catch {}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header>
+  <button type="button" id="menu-button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 16 16"><path d="M2 3h12v2H2zM2 7h12v2H2zM2 11h12v2H2z"/></svg></button>
+  <a class="brand" href="index.html"><img src="logo.svg" alt="" width="28" height="28"><span><b>Invite</b><i>Rewards</i></span></a>
+  <span class="version">v1.0</span>
+  <button type="button" id="search-button"><svg viewBox="0 0 16 16"><path d="M4 1h5v2H4zM2 3h2v5H2zM9 3h2v5H9zM4 8h5v2H4zM10 9h2v2h-2zM12 11h2v2h-2z"/></svg><span>Search docs</span><kbd>Ctrl K</kbd></button>
+  <a class="outside" href="https://github.com/irvinglink/InviteRewards" target="_blank" rel="noopener">GitHub</a>
+  <button type="button" id="theme-button" aria-label="Change between dark and light"><svg viewBox="0 0 16 16"><path class="moon" d="M6 1h4v2H8v2H7v4h2v2h4v-1h2v2h-2v2H5v-1H3v-2H2V5h1V3h3z"/><path class="sun" d="M7 0h2v2H7zM5 4h6v1h1v6h-1v1H5v-1H4V5h1zM7 14h2v2H7zM0 7h2v2H0zM14 7h2v2h-2zM2 2h2v2H2zM12 2h2v2h-2zM2 12h2v2H2zM12 12h2v2h-2z"/></svg></button>
+</header>
+<div class="layout">
+  <nav id="menu" aria-label="Pages"><details open><summary>Getting started</summary><a href="index.html">Overview</a><a href="installation.html">Installation</a><a href="quick-start.html">Quick Start</a><a href="free-vs-premium.html">Free vs Premium</a></details><details open><summary>Rewards</summary><a href="invite-types.html">Invite Types</a><a href="player-codes.html">Player Codes<span class="badge" title="Only in Premium">Premium</span></a><a href="rewards.html">Rewards</a><a href="actions.html">Actions</a><a href="particle-effects.html">Particle Effects<span class="badge" title="Only in Premium">Premium</span></a><a href="importing.html">Importing<span class="badge" title="Only in Premium">Premium</span></a></details><details open><summary>Server</summary><a href="commands-and-permissions.html">Commands and Permissions</a><a href="configuration.html" aria-current="page">Configuration</a><a href="claim-rules-and-anti-alt.html">Claim Rules and Anti-Alt</a><a href="placeholders.html">Placeholders</a><a href="leaderboard.html">Leaderboard</a><a href="networks.html">Networks<span class="badge" title="Only in Premium">Premium</span></a></details><details open><summary>Help</summary><a href="troubleshooting.html">Troubleshooting</a><a href="developer-api.html">Developer API</a></details></nav>
+  <main id="content">
+    <p class="group">Server</p>
+    <article><h1>Configuration</h1>
+<p class="lead">The files are in <code>plugins/InviteRewards/</code>. See the <a href="installation.html#files-it-creates">list of files</a>.</p>
+<p>After editing one, run <code>/inviterewards reload</code> or restart the server.</p>
+<h2 id="storage">Storage<a class="anchor" href="#storage" aria-label="Link to Storage">#</a></h2>
+<p>Free always uses SQLite. Premium <span class="badge" title="Only in Premium">Premium</span> can choose:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre tabindex="0"><code><span class="key">storage</span>:
+  <span class="key">type</span>: SQLITE       <span class="com"> # YAML, SQLITE, MYSQL or MARIADB</span>
+  <span class="key">sql</span>:               <span class="com"> # only for MYSQL and MARIADB</span>
+    <span class="key">host</span>: localhost
+    <span class="key">port</span>: 3306
+    <span class="key">database</span>: inviterewards
+    <span class="key">username</span>: root
+    <span class="key">password</span>: <span class="str">&quot;&quot;</span>
+  <span class="key">yaml</span>:              <span class="com"> # only for YAML</span>
+    <span class="key">folder</span>: data</code></pre></div>
+<div class="table"><table><thead><tr><th>Type</th><th>When to use it</th></tr></thead><tbody><tr><td><code>SQLITE</code></td><td>A single server. Nothing to set up</td></tr><tr><td><code>MYSQL</code>, <code>MARIADB</code></td><td>Several servers, or if you already have a database. Create the database first, the plugin creates the tables</td></tr><tr><td><code>YAML</code></td><td>Small servers that want readable files</td></tr></tbody></table></div>
+<p>Changing the type does not copy the data. The only exception is Free, which moves the YAML data of older versions to SQLite.</p>
+<h2 id="claims-and-anti-alt">Claims and anti-alt<a class="anchor" href="#claims-and-anti-alt" aria-label="Link to Claims and anti-alt">#</a></h2>
+<p><code>claim-settings</code> and <code>anti-multiaccount</code> are explained in <a href="claim-rules-and-anti-alt.html">Claim Rules and Anti-Alt</a>.</p>
+<h2 id="code-format">Code format<a class="anchor" href="#code-format" aria-label="Link to Code format">#</a></h2>
+<div class="code"><button type="button" class="copy">Copy</button><pre tabindex="0"><code><span class="key">invite-code</span>:
+  <span class="key">defaults</span>:
+    <span class="key">segment-length</span>: 4     <span class="com"> # letters of each part</span>
+    <span class="key">segments</span>: 2           <span class="com"> # parts: 2 of 4 = XXXX-XXXX</span>
+    <span class="key">case-sensitive</span>: false</code></pre></div>
+<p>They are only the starting values of new invite types. Change the existing ones in <code>/inviterewards gui</code>.</p>
+<h2 id="join-messages">Join messages<a class="anchor" href="#join-messages" aria-label="Link to Join messages">#</a></h2>
+<div class="code"><button type="button" class="copy">Copy</button><pre tabindex="0"><code><span class="key">joining-messages</span>:
+  <span class="key">no-code</span>:
+    <span class="key">enabled</span>: true
+    <span class="key">message</span>: <span class="str">&quot;...&quot;</span>
+    <span class="key">hover</span>: <span class="str">&quot;...&quot;</span></code></pre></div>
+<div class="table"><table><thead><tr><th>Section</th><th>Who sees it</th></tr></thead><tbody><tr><td><code>no-code</code></td><td>Players who have not claimed any code, and still can</td></tr><tr><td><code>share-code</code></td><td>Players with a code of the type <code>default</code></td></tr><tr><td><code>pending-rewards</code></td><td>Players with rewards waiting. It also has a <code>sound</code></td></tr></tbody></table></div>
+<p>Set <code>enabled: false</code> in a section to turn it off for everyone. Each player can turn all of them off with <code>/invitation toggleJoinMessage</code>.</p>
+<h2 id="leaderboard">Leaderboard<a class="anchor" href="#leaderboard" aria-label="Link to Leaderboard">#</a></h2>
+<div class="code"><button type="button" class="copy">Copy</button><pre tabindex="0"><code><span class="key">leaderboard</span>:
+  <span class="key">display</span>: GUI            <span class="com"> # Premium: GUI or CHAT</span>
+  <span class="key">size</span>: 50                <span class="com"> # players of the ranking</span>
+  <span class="key">refresh-interval</span>: 600   <span class="com"> # seconds</span>
+  <span class="key">mode</span>: GLOBAL            <span class="com"> # Premium: GLOBAL or PER_TYPE</span></code></pre></div>
+<p>See <a href="leaderboard.html">Leaderboard</a>.</p>
+<h2 id="network">Network <span class="badge" title="Only in Premium">Premium</span><a class="anchor" href="#network" aria-label="Link to Network">#</a></h2>
+<p>See <a href="networks.html">Networks</a>.</p>
+<h2 id="texts">Texts<a class="anchor" href="#texts" aria-label="Link to Texts">#</a></h2>
+<ul>
+<li><code>lang.yml</code> has the messages. Change <code>Prefix</code> to change it in all of them.</li>
+<li><code>rewards_editor.yml</code>, <code>pending_rewards_menu.yml</code>, <code>leaderboard_menu.yml</code> <span class="badge" title="Only in Premium">Premium</span> and <code>particle_editor.yml</code> <span class="badge" title="Only in Premium">Premium</span> have the texts of the menus. Buttons also accept a <code>material</code>.</li>
+</ul>
+<p>Use <code>&amp;</code> codes or hex colors (<code>&amp;#RRGGBB</code>), and write the texts between double quotes. If you delete a text, the default one comes back on restart.</p>
+</article>
+    <nav class="around" aria-label="Previous and next page"><a class="prev" href="commands-and-permissions.html"><small>Previous</small>Commands and Permissions</a><a class="next" href="claim-rules-and-anti-alt.html"><small>Next</small>Claim Rules and Anti-Alt</a></nav>
+    <footer>Developed by <a href="https://github.com/IrvingLink" target="_blank" rel="noopener">IrvingLink</a>. Not affiliated with Mojang or Microsoft.</footer>
+  </main>
+  <nav id="contents" aria-label="On this page"><strong>On this page</strong><a class="level-2" href="#storage">Storage</a><a class="level-2" href="#claims-and-anti-alt">Claims and anti-alt</a><a class="level-2" href="#code-format">Code format</a><a class="level-2" href="#join-messages">Join messages</a><a class="level-2" href="#leaderboard">Leaderboard</a><a class="level-2" href="#network">Network</a><a class="level-2" href="#texts">Texts</a></nav>
+</div>
+<dialog id="search" aria-label="Search docs">
+  <input type="search" placeholder="Search docs" aria-label="Search docs" autocomplete="off" spellcheck="false">
+  <div id="results" aria-live="polite"></div>
+</dialog>
+<script src="search-index.js" defer></script>
+<script src="script.js" defer></script>
+</body>
+</html>

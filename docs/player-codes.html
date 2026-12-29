@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="night">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Player Codes · InviteRewards</title>
+<meta name="description" content="Give a custom code, such as ALEX, to the players you choose. It works in invite types with manual codes.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;500;600;700&family=Pixelify+Sans:wght@600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || 'night' } catch {}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header>
+  <button type="button" id="menu-button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 16 16"><path d="M2 3h12v2H2zM2 7h12v2H2zM2 11h12v2H2z"/></svg></button>
+  <a class="brand" href="index.html"><img src="logo.svg" alt="" width="28" height="28"><span><b>Invite</b><i>Rewards</i></span></a>
+  <span class="version">v1.0</span>
+  <button type="button" id="search-button"><svg viewBox="0 0 16 16"><path d="M4 1h5v2H4zM2 3h2v5H2zM9 3h2v5H9zM4 8h5v2H4zM10 9h2v2h-2zM12 11h2v2h-2z"/></svg><span>Search docs</span><kbd>Ctrl K</kbd></button>
+  <a class="outside" href="https://github.com/irvinglink/InviteRewards" target="_blank" rel="noopener">GitHub</a>
+  <button type="button" id="theme-button" aria-label="Change between dark and light"><svg viewBox="0 0 16 16"><path class="moon" d="M6 1h4v2H8v2H7v4h2v2h4v-1h2v2h-2v2H5v-1H3v-2H2V5h1V3h3z"/><path class="sun" d="M7 0h2v2H7zM5 4h6v1h1v6h-1v1H5v-1H4V5h1zM7 14h2v2H7zM0 7h2v2H0zM14 7h2v2h-2zM2 2h2v2H2zM12 2h2v2h-2zM2 12h2v2H2zM12 12h2v2h-2z"/></svg></button>
+</header>
+<div class="layout">
+  <nav id="menu" aria-label="Pages"><details open><summary>Getting started</summary><a href="index.html">Overview</a><a href="installation.html">Installation</a><a href="quick-start.html">Quick Start</a><a href="free-vs-premium.html">Free vs Premium</a></details><details open><summary>Rewards</summary><a href="invite-types.html">Invite Types</a><a href="player-codes.html" aria-current="page">Player Codes<span class="badge" title="Only in Premium">Premium</span></a><a href="rewards.html">Rewards</a><a href="actions.html">Actions</a><a href="particle-effects.html">Particle Effects<span class="badge" title="Only in Premium">Premium</span></a><a href="importing.html">Importing<span class="badge" title="Only in Premium">Premium</span></a></details><details open><summary>Server</summary><a href="commands-and-permissions.html">Commands and Permissions</a><a href="configuration.html">Configuration</a><a href="claim-rules-and-anti-alt.html">Claim Rules and Anti-Alt</a><a href="placeholders.html">Placeholders</a><a href="leaderboard.html">Leaderboard</a><a href="networks.html">Networks<span class="badge" title="Only in Premium">Premium</span></a></details><details open><summary>Help</summary><a href="troubleshooting.html">Troubleshooting</a><a href="developer-api.html">Developer API</a></details></nav>
+  <main id="content">
+    <p class="group">Rewards</p>
+    <article><h1>Player Codes <span class="badge" title="Only in Premium">Premium</span></h1>
+<p class="lead">Give a custom code, such as <code>ALEX</code>, to the players you choose. It works in invite types with <strong>manual</strong> codes.</p>
+<h2 id="from-the-menu">From the menu<a class="anchor" href="#from-the-menu" aria-label="Link to From the menu">#</a></h2>
+<ol>
+<li>Open <code>/inviterewards gui</code> and left click the type.</li>
+<li>Check that <strong>Codes</strong> is set to manual.</li>
+<li>Click <strong>Player codes</strong>, then <strong>Create code</strong>.</li>
+<li>Choose the player, or click <strong>Write a name</strong> if they are not connected.</li>
+<li>Write the code in chat. Click the question to use the name of the player.</li>
+</ol>
+<p>In the list of codes, right click enables or disables a code, and the drop key (<code>Q</code>) deletes it.</p>
+<h2 id="with-commands">With commands<a class="anchor" href="#with-commands" aria-label="Link to With commands">#</a></h2>
+<div class="code"><button type="button" class="copy">Copy</button><pre tabindex="0"><code>/inviterewards code create &lt;type&gt; &lt;player&gt; &lt;code&gt;
+/inviterewards code delete &lt;type&gt; &lt;code&gt;
+/inviterewards code list &lt;player&gt;</code></pre></div>
+<p>For example: <code>/inviterewards code create streamer Alex ALEX</code></p>
+<p><code>delete</code> and <code>list</code> also work with automatic codes. Players with an automatic code that was deleted get a new one the next time they join.</p>
+<h2 id="rules">Rules<a class="anchor" href="#rules" aria-label="Link to Rules">#</a></h2>
+<ul>
+<li>A code can have letters, numbers, <code>-</code> and <code>_</code>, up to 32 characters.</li>
+<li>It cannot be repeated inside the same type.</li>
+<li>The player must have joined the server, or the network, at least once.</li>
+<li>If the type has a <strong>permission to have a code</strong>, the player must be <strong>connected to the same server</strong> as you and have it. Without that permission they can be offline.</li>
+<li>A player cannot have more active codes than <strong>Codes per player</strong>. Disable or delete one to make room.</li>
+<li>The admin needs the <strong>permission to create codes</strong> of the type, as well as <code>inviterewards.command.admin</code>.</li>
+</ul>
+<p>The permission to have a code is checked when you give it. If the player loses it later, the code keeps working until you disable it.</p>
+</article>
+    <nav class="around" aria-label="Previous and next page"><a class="prev" href="invite-types.html"><small>Previous</small>Invite Types</a><a class="next" href="rewards.html"><small>Next</small>Rewards</a></nav>
+    <footer>Developed by <a href="https://github.com/IrvingLink" target="_blank" rel="noopener">IrvingLink</a>. Not affiliated with Mojang or Microsoft.</footer>
+  </main>
+  <nav id="contents" aria-label="On this page"><strong>On this page</strong><a class="level-2" href="#from-the-menu">From the menu</a><a class="level-2" href="#with-commands">With commands</a><a class="level-2" href="#rules">Rules</a></nav>
+</div>
+<dialog id="search" aria-label="Search docs">
+  <input type="search" placeholder="Search docs" aria-label="Search docs" autocomplete="off" spellcheck="false">
+  <div id="results" aria-live="polite"></div>
+</dialog>
+<script src="search-index.js" defer></script>
+<script src="script.js" defer></script>
+</body>
+</html>

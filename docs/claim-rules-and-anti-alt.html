@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="night">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claim Rules and Anti-Alt · InviteRewards</title>
+<meta name="description" content="These options are in config.yml. Apply them with /inviterewards reload config.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;500;600;700&family=Pixelify+Sans:wght@600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || 'night' } catch {}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header>
+  <button type="button" id="menu-button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 16 16"><path d="M2 3h12v2H2zM2 7h12v2H2zM2 11h12v2H2z"/></svg></button>
+  <a class="brand" href="index.html"><img src="logo.svg" alt="" width="28" height="28"><span><b>Invite</b><i>Rewards</i></span></a>
+  <span class="version">v1.0</span>
+  <button type="button" id="search-button"><svg viewBox="0 0 16 16"><path d="M4 1h5v2H4zM2 3h2v5H2zM9 3h2v5H9zM4 8h5v2H4zM10 9h2v2h-2zM12 11h2v2h-2z"/></svg><span>Search docs</span><kbd>Ctrl K</kbd></button>
+  <a class="outside" href="https://github.com/irvinglink/InviteRewards" target="_blank" rel="noopener">GitHub</a>
+  <button type="button" id="theme-button" aria-label="Change between dark and light"><svg viewBox="0 0 16 16"><path class="moon" d="M6 1h4v2H8v2H7v4h2v2h4v-1h2v2h-2v2H5v-1H3v-2H2V5h1V3h3z"/><path class="sun" d="M7 0h2v2H7zM5 4h6v1h1v6h-1v1H5v-1H4V5h1zM7 14h2v2H7zM0 7h2v2H0zM14 7h2v2h-2zM2 2h2v2H2zM12 2h2v2h-2zM2 12h2v2H2zM12 12h2v2h-2z"/></svg></button>
+</header>
+<div class="layout">
+  <nav id="menu" aria-label="Pages"><details open><summary>Getting started</summary><a href="index.html">Overview</a><a href="installation.html">Installation</a><a href="quick-start.html">Quick Start</a><a href="free-vs-premium.html">Free vs Premium</a></details><details open><summary>Rewards</summary><a href="invite-types.html">Invite Types</a><a href="player-codes.html">Player Codes<span class="badge" title="Only in Premium">Premium</span></a><a href="rewards.html">Rewards</a><a href="actions.html">Actions</a><a href="particle-effects.html">Particle Effects<span class="badge" title="Only in Premium">Premium</span></a><a href="importing.html">Importing<span class="badge" title="Only in Premium">Premium</span></a></details><details open><summary>Server</summary><a href="commands-and-permissions.html">Commands and Permissions</a><a href="configuration.html">Configuration</a><a href="claim-rules-and-anti-alt.html" aria-current="page">Claim Rules and Anti-Alt</a><a href="placeholders.html">Placeholders</a><a href="leaderboard.html">Leaderboard</a><a href="networks.html">Networks<span class="badge" title="Only in Premium">Premium</span></a></details><details open><summary>Help</summary><a href="troubleshooting.html">Troubleshooting</a><a href="developer-api.html">Developer API</a></details></nav>
+  <main id="content">
+    <p class="group">Server</p>
+    <article><h1>Claim Rules and Anti-Alt</h1>
+<p class="lead">These options are in <code>config.yml</code>. Apply them with <code>/inviterewards reload config</code>.</p>
+<h2 id="how-many-codes-a-player-can-claim">How many codes a player can claim<a class="anchor" href="#how-many-codes-a-player-can-claim" aria-label="Link to How many codes a player can claim">#</a></h2>
+<div class="code"><button type="button" class="copy">Copy</button><pre tabindex="0"><code><span class="key">claim-settings</span>:
+  <span class="key">mode</span>: PER_TYPE</code></pre></div>
+<div class="table"><table><thead><tr><th>Mode</th><th>Result</th></tr></thead><tbody><tr><td><code>PER_TYPE</code></td><td>One claim for each invite type</td></tr><tr><td><code>GLOBAL</code></td><td>One claim in total</td></tr></tbody></table></div>
+<p>Players can never claim their own code.</p>
+<h2 id="only-new-players">Only new players<a class="anchor" href="#only-new-players" aria-label="Link to Only new players">#</a></h2>
+<div class="code"><button type="button" class="copy">Copy</button><pre tabindex="0"><code><span class="key">claim-settings</span>:
+  <span class="key">only-new-players</span>: true
+  <span class="key">new-player-hours</span>: 24</code></pre></div>
+<p>With this, a player can only claim in the first hours since they joined <strong>for the first time</strong>. In a <a href="networks.html">network</a> <span class="badge" title="Only in Premium">Premium</span> the oldest date known counts, so nobody is new again on another server.</p>
+<h2 id="anti-alt">Anti-alt<a class="anchor" href="#anti-alt" aria-label="Link to Anti-alt">#</a></h2>
+<div class="code"><button type="button" class="copy">Copy</button><pre tabindex="0"><code><span class="key">anti-multiaccount</span>:
+  <span class="key">enabled</span>: true
+  <span class="key">block-same-ip</span>: true
+  <span class="key">max-accounts-per-ip</span>: 3</code></pre></div>
+<div class="table"><table><thead><tr><th>Option</th><th>Description</th></tr></thead><tbody><tr><td><code>block-same-ip</code></td><td>The inviter and the invited player cannot have the same IP</td></tr><tr><td><code>max-accounts-per-ip</code></td><td>Nobody can claim from an IP used by more accounts than these. <code>0</code> = no limit</td></tr></tbody></table></div>
+<p>When a claim is blocked, the player only sees that it <em>could not be processed</em>. The console says the reason:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre tabindex="0"><code>Blocked the claim of Alex: same IP address as Steve (anti-multiaccount.block-same-ip).</code></pre></div>
+<p>Families and friends who share a connection also share the IP. If that is common on your server, set <code>block-same-ip: false</code> and keep the limit of accounts.</p>
+<div class="callout important"><strong>Important</strong><p>With a proxy (BungeeCord, Velocity) your servers must receive the <strong>real IP</strong> of the players. See <a href="networks.html#ip-forwarding">IP forwarding</a>. If everyone seems to connect from <code>127.0.0.1</code>, the plugin warns in the console and does not check the IP.</p>
+</div>
+<h2 id="in-which-order-it-is-checked">In which order it is checked<a class="anchor" href="#in-which-order-it-is-checked" aria-label="Link to In which order it is checked">#</a></h2>
+<ol>
+<li>The invite type exists, is enabled and has its claims open</li>
+<li>The player has not claimed already</li>
+<li>The player is new enough, if that is required</li>
+<li>The code exists and is active</li>
+<li>It is not their own code</li>
+<li>The anti-alt</li>
+</ol>
+</article>
+    <nav class="around" aria-label="Previous and next page"><a class="prev" href="configuration.html"><small>Previous</small>Configuration</a><a class="next" href="placeholders.html"><small>Next</small>Placeholders</a></nav>
+    <footer>Developed by <a href="https://github.com/IrvingLink" target="_blank" rel="noopener">IrvingLink</a>. Not affiliated with Mojang or Microsoft.</footer>
+  </main>
+  <nav id="contents" aria-label="On this page"><strong>On this page</strong><a class="level-2" href="#how-many-codes-a-player-can-claim">How many codes a player can claim</a><a class="level-2" href="#only-new-players">Only new players</a><a class="level-2" href="#anti-alt">Anti-alt</a><a class="level-2" href="#in-which-order-it-is-checked">In which order it is checked</a></nav>
+</div>
+<dialog id="search" aria-label="Search docs">
+  <input type="search" placeholder="Search docs" aria-label="Search docs" autocomplete="off" spellcheck="false">
+  <div id="results" aria-live="polite"></div>
+</dialog>
+<script src="search-index.js" defer></script>
+<script src="script.js" defer></script>
+</body>
+</html>

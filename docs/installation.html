@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="night">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installation · InviteRewards</title>
+<meta name="description" content="Installation">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;500;600;700&family=Pixelify+Sans:wght@600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || 'night' } catch {}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header>
+  <button type="button" id="menu-button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 16 16"><path d="M2 3h12v2H2zM2 7h12v2H2zM2 11h12v2H2z"/></svg></button>
+  <a class="brand" href="index.html"><img src="logo.svg" alt="" width="28" height="28"><span><b>Invite</b><i>Rewards</i></span></a>
+  <span class="version">v1.0</span>
+  <button type="button" id="search-button"><svg viewBox="0 0 16 16"><path d="M4 1h5v2H4zM2 3h2v5H2zM9 3h2v5H9zM4 8h5v2H4zM10 9h2v2h-2zM12 11h2v2h-2z"/></svg><span>Search docs</span><kbd>Ctrl K</kbd></button>
+  <a class="outside" href="https://github.com/irvinglink/InviteRewards" target="_blank" rel="noopener">GitHub</a>
+  <button type="button" id="theme-button" aria-label="Change between dark and light"><svg viewBox="0 0 16 16"><path class="moon" d="M6 1h4v2H8v2H7v4h2v2h4v-1h2v2h-2v2H5v-1H3v-2H2V5h1V3h3z"/><path class="sun" d="M7 0h2v2H7zM5 4h6v1h1v6h-1v1H5v-1H4V5h1zM7 14h2v2H7zM0 7h2v2H0zM14 7h2v2h-2zM2 2h2v2H2zM12 2h2v2h-2zM2 12h2v2H2zM12 12h2v2h-2z"/></svg></button>
+</header>
+<div class="layout">
+  <nav id="menu" aria-label="Pages"><details open><summary>Getting started</summary><a href="index.html">Overview</a><a href="installation.html" aria-current="page">Installation</a><a href="quick-start.html">Quick Start</a><a href="free-vs-premium.html">Free vs Premium</a></details><details open><summary>Rewards</summary><a href="invite-types.html">Invite Types</a><a href="player-codes.html">Player Codes<span class="badge" title="Only in Premium">Premium</span></a><a href="rewards.html">Rewards</a><a href="actions.html">Actions</a><a href="particle-effects.html">Particle Effects<span class="badge" title="Only in Premium">Premium</span></a><a href="importing.html">Importing<span class="badge" title="Only in Premium">Premium</span></a></details><details open><summary>Server</summary><a href="commands-and-permissions.html">Commands and Permissions</a><a href="configuration.html">Configuration</a><a href="claim-rules-and-anti-alt.html">Claim Rules and Anti-Alt</a><a href="placeholders.html">Placeholders</a><a href="leaderboard.html">Leaderboard</a><a href="networks.html">Networks<span class="badge" title="Only in Premium">Premium</span></a></details><details open><summary>Help</summary><a href="troubleshooting.html">Troubleshooting</a><a href="developer-api.html">Developer API</a></details></nav>
+  <main id="content">
+    <p class="group">Getting started</p>
+    <article><h1>Installation</h1>
+<h2 id="requirements">Requirements<a class="anchor" href="#requirements" aria-label="Link to Requirements">#</a></h2>
+<div class="table"><table><tbody><tr><td><strong>Server</strong></td><td>Spigot, Paper or Folia</td></tr><tr><td><strong>Minecraft</strong></td><td>1.16.5 to 26.x</td></tr><tr><td><strong>Java</strong></td><td>The version your server needs, 8 or newer</td></tr><tr><td><strong>Vault</strong></td><td>Optional. Needed for the <code>[money]</code> action, together with an economy plugin</td></tr><tr><td><strong>PlaceholderAPI</strong> <span class="badge" title="Only in Premium">Premium</span></td><td>Optional. Lets other plugins show InviteRewards data</td></tr></tbody></table></div>
+<p>On <strong>Folia</strong>, Vault, PlaceholderAPI and the plugins used by your <code>[console]</code> commands must support Folia too.</p>
+<h2 id="steps">Steps<a class="anchor" href="#steps" aria-label="Link to Steps">#</a></h2>
+<ol>
+<li>Put the <code>.jar</code> in the <code>plugins</code> folder. Use <strong>only one edition</strong>, never both.</li>
+<li>Restart the server.</li>
+<li>Check the console. InviteRewards shows a summary with the storage, the leaderboard, the anti-alt and the plugins it found.</li>
+</ol>
+<p>Continue with the <a href="quick-start.html">Quick Start</a>.</p>
+<p>Every player can use <code>/invitation</code>, and only operators can use <code>/inviterewards</code>. To change it, see <a href="commands-and-permissions.html#permissions">Permissions</a>.</p>
+<h2 id="files-it-creates">Files it creates<a class="anchor" href="#files-it-creates" aria-label="Link to Files it creates">#</a></h2>
+<p>Everything is in <code>plugins/InviteRewards/</code>:</p>
+<div class="table"><table><thead><tr><th>File</th><th>Content</th></tr></thead><tbody><tr><td><code>config.yml</code></td><td>Storage, claims, anti-alt, join messages, leaderboard, network <span class="badge" title="Only in Premium">Premium</span></td></tr><tr><td><code>lang.yml</code></td><td>Messages</td></tr><tr><td><code>rewards_editor.yml</code></td><td>Texts of the editor and of the action list</td></tr><tr><td><code>pending_rewards_menu.yml</code></td><td>Pending rewards menu</td></tr><tr><td><code>leaderboard_menu.yml</code> <span class="badge" title="Only in Premium">Premium</span></td><td>Leaderboard menu</td></tr><tr><td><code>particle_editor.yml</code> <span class="badge" title="Only in Premium">Premium</span></td><td>Particle editor</td></tr><tr><td><code>imports/</code> <span class="badge" title="Only in Premium">Premium</span></td><td>Files for <a href="importing.html">importing</a>, with an example</td></tr><tr><td><code>database.db</code></td><td>The data, when the storage is SQLite</td></tr></tbody></table></div>
+<p>Invite types and rewards are <strong>not</strong> in these files. They are in the database, and you edit them in game.</p>
+<h2 id="updating">Updating<a class="anchor" href="#updating" aria-label="Link to Updating">#</a></h2>
+<ol>
+<li>Stop the server and make a copy of <code>plugins/InviteRewards/</code>.</li>
+<li>Replace the <code>.jar</code>.</li>
+<li>Start the server.</li>
+</ol>
+<p>New options and texts are added to your files, and your changes are kept. Rewards and invite types that older versions kept in <code>config.yml</code> are moved to the database, and the previous file is saved as <code>config-before-...yml</code>.</p>
+<p>To change from Free to Premium, see <a href="free-vs-premium.html#upgrading-from-free-to-premium">Upgrading</a>.</p>
+</article>
+    <nav class="around" aria-label="Previous and next page"><a class="prev" href="index.html"><small>Previous</small>Overview</a><a class="next" href="quick-start.html"><small>Next</small>Quick Start</a></nav>
+    <footer>Developed by <a href="https://github.com/IrvingLink" target="_blank" rel="noopener">IrvingLink</a>. Not affiliated with Mojang or Microsoft.</footer>
+  </main>
+  <nav id="contents" aria-label="On this page"><strong>On this page</strong><a class="level-2" href="#requirements">Requirements</a><a class="level-2" href="#steps">Steps</a><a class="level-2" href="#files-it-creates">Files it creates</a><a class="level-2" href="#updating">Updating</a></nav>
+</div>
+<dialog id="search" aria-label="Search docs">
+  <input type="search" placeholder="Search docs" aria-label="Search docs" autocomplete="off" spellcheck="false">
+  <div id="results" aria-live="polite"></div>
+</dialog>
+<script src="search-index.js" defer></script>
+<script src="script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="night">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Developer API · InviteRewards</title>
+<meta name="description" content="Other plugins can read the data of the players, change their points and process claims. The API is the same in Free and Premium.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;500;600;700&family=Pixelify+Sans:wght@600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || 'night' } catch {}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header>
+  <button type="button" id="menu-button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 16 16"><path d="M2 3h12v2H2zM2 7h12v2H2zM2 11h12v2H2z"/></svg></button>
+  <a class="brand" href="index.html"><img src="logo.svg" alt="" width="28" height="28"><span><b>Invite</b><i>Rewards</i></span></a>
+  <span class="version">v1.0</span>
+  <button type="button" id="search-button"><svg viewBox="0 0 16 16"><path d="M4 1h5v2H4zM2 3h2v5H2zM9 3h2v5H9zM4 8h5v2H4zM10 9h2v2h-2zM12 11h2v2h-2z"/></svg><span>Search docs</span><kbd>Ctrl K</kbd></button>
+  <a class="outside" href="https://github.com/irvinglink/InviteRewards" target="_blank" rel="noopener">GitHub</a>
+  <button type="button" id="theme-button" aria-label="Change between dark and light"><svg viewBox="0 0 16 16"><path class="moon" d="M6 1h4v2H8v2H7v4h2v2h4v-1h2v2h-2v2H5v-1H3v-2H2V5h1V3h3z"/><path class="sun" d="M7 0h2v2H7zM5 4h6v1h1v6h-1v1H5v-1H4V5h1zM7 14h2v2H7zM0 7h2v2H0zM14 7h2v2h-2zM2 2h2v2H2zM12 2h2v2h-2zM2 12h2v2H2zM12 12h2v2h-2z"/></svg></button>
+</header>
+<div class="layout">
+  <nav id="menu" aria-label="Pages"><details open><summary>Getting started</summary><a href="index.html">Overview</a><a href="installation.html">Installation</a><a href="quick-start.html">Quick Start</a><a href="free-vs-premium.html">Free vs Premium</a></details><details open><summary>Rewards</summary><a href="invite-types.html">Invite Types</a><a href="player-codes.html">Player Codes<span class="badge" title="Only in Premium">Premium</span></a><a href="rewards.html">Rewards</a><a href="actions.html">Actions</a><a href="particle-effects.html">Particle Effects<span class="badge" title="Only in Premium">Premium</span></a><a href="importing.html">Importing<span class="badge" title="Only in Premium">Premium</span></a></details><details open><summary>Server</summary><a href="commands-and-permissions.html">Commands and Permissions</a><a href="configuration.html">Configuration</a><a href="claim-rules-and-anti-alt.html">Claim Rules and Anti-Alt</a><a href="placeholders.html">Placeholders</a><a href="leaderboard.html">Leaderboard</a><a href="networks.html">Networks<span class="badge" title="Only in Premium">Premium</span></a></details><details open><summary>Help</summary><a href="troubleshooting.html">Troubleshooting</a><a href="developer-api.html" aria-current="page">Developer API</a></details></nav>
+  <main id="content">
+    <p class="group">Help</p>
+    <article><h1>Developer API</h1>
+<p class="lead">Other plugins can read the data of the players, change their points and process claims. The API is the same in Free and Premium.</p>
+<h2 id="setup">Setup<a class="anchor" href="#setup" aria-label="Link to Setup">#</a></h2>
+<p>Add the <code>.jar</code> of InviteRewards to your project as a <strong>provided</strong> dependency. Do not include it inside your plugin.</p>
+<p>Gradle:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre tabindex="0"><code>dependencies {
+    compileOnly files(<span class="str">'libs/InviteRewards-Free-1.0-RELEASE.jar'</span>)
+}</code></pre></div>
+<p>In your <code>plugin.yml</code>, so that InviteRewards starts first:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre tabindex="0"><code><span class="key">depend</span>: [InviteRewards]     <span class="com"> # or softdepend, if it is optional</span></code></pre></div>
+<h2 id="getting-the-api">Getting the API<a class="anchor" href="#getting-the-api" aria-label="Link to Getting the API">#</a></h2>
+<div class="code"><button type="button" class="copy">Copy</button><pre tabindex="0"><code><span class="key">import</span> com.github.irvinglink.inviteRewards.api.InviteRewardsAPI;
+
+InviteRewardsAPI api = InviteRewardsAPI.get();</code></pre></div>
+<p>Call it in your <code>onEnable</code> or later. It throws an <code>IllegalStateException</code> if InviteRewards is not enabled.</p>
+<h2 id="methods">Methods<a class="anchor" href="#methods" aria-label="Link to Methods">#</a></h2>
+<div class="table"><table><thead><tr><th>Method</th><th>Returns</th><th>Description</th></tr></thead><tbody><tr><td><code>getPlayerData(uuid)</code></td><td><code>CompletableFuture&lt;PlayerData&gt;</code></td><td>Data of a player, <code>null</code> if they are not registered</td></tr><tr><td><code>updatePoints(uuid, points)</code></td><td><code>CompletableFuture&lt;Void&gt;</code></td><td>Adds points, or removes them with a negative number. Does nothing if the player is not registered</td></tr><tr><td><code>getPlayerCodes(uuid)</code></td><td><code>CompletableFuture&lt;List&lt;InviteCodeData&gt;&gt;</code></td><td>All their codes, active or not</td></tr><tr><td><code>getActiveCode(uuid, typeId)</code></td><td><code>CompletableFuture&lt;String&gt;</code></td><td>Their active code of a type, or <code>null</code></td></tr><tr><td><code>claimInvite(player, typeId, code)</code></td><td><code>CompletableFuture&lt;InvitationResult&gt;</code></td><td>Processes a claim, see <a href="#claiming-a-code">below</a></td></tr><tr><td><code>processPendingRewards(player)</code></td><td>—</td><td>Gives a connected player all their pending rewards</td></tr><tr><td><code>getLeaderboard(limit)</code></td><td><code>List&lt;PlayerData&gt;</code></td><td>Best players by points, from memory</td></tr><tr><td><code>getPlayerRank(uuid)</code></td><td><code>int</code></td><td>Position by points starting at 1, or <code>-1</code> when it is out of range</td></tr><tr><td><code>refreshLeaderboard()</code></td><td><code>CompletableFuture&lt;Void&gt;</code></td><td>Updates the leaderboard now</td></tr></tbody></table></div>
+<h3 id="threads">Threads<a class="anchor" href="#threads" aria-label="Link to Threads">#</a></h3>
+<p>The methods that return a <code>CompletableFuture</code> read the database on another thread:</p>
+<ul>
+<li>Never wait for them with <code>join()</code> or <code>get()</code> on the main thread.</li>
+<li>Their callbacks may run outside the main thread. Go back to it before using the Bukkit API.</li>
+</ul>
+<h2 id="examples">Examples<a class="anchor" href="#examples" aria-label="Link to Examples">#</a></h2>
+<div class="code"><button type="button" class="copy">Copy</button><pre tabindex="0"><code><span class="com">// Show the points of a player</span>
+api.getPlayerData(player.getUniqueId()).thenAccept(data -&gt; {
+    <span class="key">if</span> (data == <span class="key">null</span>) <span class="key">return</span>;
+    Bukkit.getScheduler().runTask(plugin, () -&gt;
+            player.sendMessage(<span class="str">&quot;You have &quot;</span> + data.getPoints() + <span class="str">&quot; points&quot;</span>));
+});
+
+<span class="com">// Use the points as a currency</span>
+api.getPlayerData(uuid).thenCompose(data -&gt; {
+    <span class="key">if</span> (data == <span class="key">null</span> || data.getPoints() &lt; 50) <span class="key">return</span> CompletableFuture.completedFuture(<span class="key">null</span>);
+    <span class="key">return</span> api.updatePoints(uuid, -50);
+});
+
+<span class="com">// Top 10</span>
+<span class="key">int</span> position = 1;
+<span class="key">for</span> (PlayerData data : api.getLeaderboard(10)) {
+    getLogger().info(position++ + <span class="str">&quot;. &quot;</span> + data.getName() + <span class="str">&quot; - &quot;</span> + data.getPoints());
+}</code></pre></div>
+<p>On Folia, use the scheduler of the player instead of <code>Bukkit.getScheduler()</code>.</p>
+<h2 id="claiming-a-code">Claiming a code<a class="anchor" href="#claiming-a-code" aria-label="Link to Claiming a code">#</a></h2>
+<div class="code"><button type="button" class="copy">Copy</button><pre tabindex="0"><code>api.claimInvite(player, <span class="str">&quot;default&quot;</span>, code).thenAccept(result -&gt; {
+    <span class="key">if</span> (result <span class="key">instanceof</span> InvitationResult.Success) {
+        String inviter = ((InvitationResult.Success) result).getInviter().getName();
+        getLogger().info(player.getName() + <span class="str">&quot; was invited by &quot;</span> + inviter);
+    } <span class="key">else</span> <span class="key">if</span> (result <span class="key">instanceof</span> InvitationResult.AlreadyClaimed) {
+        getLogger().info(player.getName() + <span class="str">&quot; had already claimed a code&quot;</span>);
+    }
+});</code></pre></div>
+<p>It does the same as <code>/invitation claim</code>: it checks the <a href="claim-rules-and-anti-alt.html">claim rules</a>, stores the claim and gives the rewards to both players. It does not send the player any error message, so tell them the result yourself.</p>
+<div class="table"><table><thead><tr><th>Result</th><th>Meaning</th></tr></thead><tbody><tr><td><code>Success</code></td><td>Claimed. Has <code>getClaimer()</code> and <code>getInviter()</code>, with their updated data</td></tr><tr><td><code>InvalidCode</code></td><td>The code does not exist or is disabled, or its type cannot be claimed here</td></tr><tr><td><code>AlreadyClaimed</code></td><td>Has <code>getInviterUuid()</code>, of the player whose code they claimed</td></tr><tr><td><code>SelfInvite</code></td><td>It is their own code</td></tr><tr><td><code>NotRegistered</code></td><td>The player is not in the database yet</td></tr><tr><td><code>NotNewPlayer</code></td><td>Only new players can claim. Has <code>getHours()</code> with the limit</td></tr><tr><td><code>SuspiciousActivity</code></td><td>Blocked by the anti-alt</td></tr></tbody></table></div>
+<p><code>result.isSuccess()</code> and <code>result.isFailure()</code> also work.</p>
+<h2 id="data-classes">Data classes<a class="anchor" href="#data-classes" aria-label="Link to Data classes">#</a></h2>
+<p>They are in <code>com.github.irvinglink.inviteRewards.database.models</code>.</p>
+<p><strong><code>PlayerData</code></strong>: <code>uuid</code>, <code>name</code>, <code>points</code>, <code>totalInvites</code>, <code>ipAddress</code>, <code>joinMessagesEnabled</code>, <code>firstJoined</code></p>
+<p><strong><code>InviteCodeData</code></strong>: <code>code</code>, <code>ownerUuid</code>, <code>inviteTypeId</code>, <code>active</code>, <code>manual</code>, <code>createdAt</code>, <code>createdBy</code></p>
+<p>From Java, use their getters, such as <code>getTotalInvites()</code>. <code>ipAddress</code> is personal data: do not show it or store it if you do not need it.</p>
+<h2 id="your-own-plugins">Your own plugins<a class="anchor" href="#your-own-plugins" aria-label="Link to Your own plugins">#</a></h2>
+<p>You can write and distribute plugins that use this API, as long as they do not include any part of InviteRewards.</p>
+</article>
+    <nav class="around" aria-label="Previous and next page"><a class="prev" href="troubleshooting.html"><small>Previous</small>Troubleshooting</a><span></span></nav>
+    <footer>Developed by <a href="https://github.com/IrvingLink" target="_blank" rel="noopener">IrvingLink</a>. Not affiliated with Mojang or Microsoft.</footer>
+  </main>
+  <nav id="contents" aria-label="On this page"><strong>On this page</strong><a class="level-2" href="#setup">Setup</a><a class="level-2" href="#getting-the-api">Getting the API</a><a class="level-2" href="#methods">Methods</a><a class="level-3" href="#threads">Threads</a><a class="level-2" href="#examples">Examples</a><a class="level-2" href="#claiming-a-code">Claiming a code</a><a class="level-2" href="#data-classes">Data classes</a><a class="level-2" href="#your-own-plugins">Your own plugins</a></nav>
+</div>
+<dialog id="search" aria-label="Search docs">
+  <input type="search" placeholder="Search docs" aria-label="Search docs" autocomplete="off" spellcheck="false">
+  <div id="results" aria-live="polite"></div>
+</dialog>
+<script src="search-index.js" defer></script>
+<script src="script.js" defer></script>
+</body>
+</html>

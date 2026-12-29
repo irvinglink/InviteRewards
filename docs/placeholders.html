@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="night">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Placeholders · InviteRewards</title>
+<meta name="description" content="Use them in the actions of a reward and in the messages.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;500;600;700&family=Pixelify+Sans:wght@600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || 'night' } catch {}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header>
+  <button type="button" id="menu-button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 16 16"><path d="M2 3h12v2H2zM2 7h12v2H2zM2 11h12v2H2z"/></svg></button>
+  <a class="brand" href="index.html"><img src="logo.svg" alt="" width="28" height="28"><span><b>Invite</b><i>Rewards</i></span></a>
+  <span class="version">v1.0</span>
+  <button type="button" id="search-button"><svg viewBox="0 0 16 16"><path d="M4 1h5v2H4zM2 3h2v5H2zM9 3h2v5H9zM4 8h5v2H4zM10 9h2v2h-2zM12 11h2v2h-2z"/></svg><span>Search docs</span><kbd>Ctrl K</kbd></button>
+  <a class="outside" href="https://github.com/irvinglink/InviteRewards" target="_blank" rel="noopener">GitHub</a>
+  <button type="button" id="theme-button" aria-label="Change between dark and light"><svg viewBox="0 0 16 16"><path class="moon" d="M6 1h4v2H8v2H7v4h2v2h4v-1h2v2h-2v2H5v-1H3v-2H2V5h1V3h3z"/><path class="sun" d="M7 0h2v2H7zM5 4h6v1h1v6h-1v1H5v-1H4V5h1zM7 14h2v2H7zM0 7h2v2H0zM14 7h2v2h-2zM2 2h2v2H2zM12 2h2v2h-2zM2 12h2v2H2zM12 12h2v2h-2z"/></svg></button>
+</header>
+<div class="layout">
+  <nav id="menu" aria-label="Pages"><details open><summary>Getting started</summary><a href="index.html">Overview</a><a href="installation.html">Installation</a><a href="quick-start.html">Quick Start</a><a href="free-vs-premium.html">Free vs Premium</a></details><details open><summary>Rewards</summary><a href="invite-types.html">Invite Types</a><a href="player-codes.html">Player Codes<span class="badge" title="Only in Premium">Premium</span></a><a href="rewards.html">Rewards</a><a href="actions.html">Actions</a><a href="particle-effects.html">Particle Effects<span class="badge" title="Only in Premium">Premium</span></a><a href="importing.html">Importing<span class="badge" title="Only in Premium">Premium</span></a></details><details open><summary>Server</summary><a href="commands-and-permissions.html">Commands and Permissions</a><a href="configuration.html">Configuration</a><a href="claim-rules-and-anti-alt.html">Claim Rules and Anti-Alt</a><a href="placeholders.html" aria-current="page">Placeholders</a><a href="leaderboard.html">Leaderboard</a><a href="networks.html">Networks<span class="badge" title="Only in Premium">Premium</span></a></details><details open><summary>Help</summary><a href="troubleshooting.html">Troubleshooting</a><a href="developer-api.html">Developer API</a></details></nav>
+  <main id="content">
+    <p class="group">Server</p>
+    <article><h1>Placeholders</h1>
+<p class="lead">Use them in the actions of a reward and in the messages.</p>
+<h2 id="player-and-target">Player and target<a class="anchor" href="#player-and-target" aria-label="Link to Player and target">#</a></h2>
+<p>In a reward, the <strong>player</strong> is the one who receives it, and the <strong>target</strong> is the other one:</p>
+<div class="table"><table><thead><tr><th>Reward for</th><th><code>player</code></th><th><code>target</code></th></tr></thead><tbody><tr><td>Inviter, and their milestones</td><td>The owner of the code</td><td>The player who claimed it</td></tr><tr><td>Invited</td><td>The player who claimed the code</td><td>The owner of the code</td></tr></tbody></table></div>
+<h2 id="players">Players<a class="anchor" href="#players" aria-label="Link to Players">#</a></h2>
+<div class="table"><table><thead><tr><th>Placeholder</th><th>Description</th></tr></thead><tbody><tr><td><code>%inviterewards_player_name%</code></td><td>Name</td></tr><tr><td><code>%inviterewards_player_points%</code></td><td>Points</td></tr><tr><td><code>%inviterewards_player_code%</code></td><td>One of their active codes</td></tr><tr><td><code>%inviterewards_player_total_invites%</code></td><td>Total invites</td></tr><tr><td><code>%inviterewards_player_has_claimed%</code></td><td><code>true</code> if they claimed a code</td></tr><tr><td><code>%inviterewards_player_leaderboard_rank%</code></td><td>Position by points, or <code>100+</code> when it is out of range</td></tr><tr><td><code>%inviterewards_target_name%</code></td><td>Name of the target</td></tr><tr><td><code>%inviterewards_target_points%</code></td><td>Points of the target</td></tr><tr><td><code>%inviterewards_target_code%</code></td><td>One of the active codes of the target</td></tr><tr><td><code>%inviterewards_target_total_invites%</code></td><td>Total invites of the target</td></tr></tbody></table></div>
+<h2 id="leaderboard">Leaderboard<a class="anchor" href="#leaderboard" aria-label="Link to Leaderboard">#</a></h2>
+<p>Replace <code>1</code> with any position up to <code>10</code>. The order is by points.</p>
+<div class="table"><table><thead><tr><th>Placeholder</th><th>Description</th><th>When it is empty</th></tr></thead><tbody><tr><td><code>%inviterewards_leaderboard_name_1%</code></td><td>Name</td><td><code>---</code></td></tr><tr><td><code>%inviterewards_leaderboard_points_1%</code></td><td>Points</td><td><code>0</code></td></tr><tr><td><code>%inviterewards_leaderboard_total_invites_1%</code></td><td>Total invites</td><td><code>0</code></td></tr></tbody></table></div>
+<h2 id="only-in-the-actions-of-a-reward">Only in the actions of a reward<a class="anchor" href="#only-in-the-actions-of-a-reward" aria-label="Link to Only in the actions of a reward">#</a></h2>
+<div class="table"><table><thead><tr><th>Placeholder</th><th>Description</th></tr></thead><tbody><tr><td><code>%inviterewards_reward_name%</code></td><td>Name of the reward</td></tr><tr><td><code>%inviterewards_reward_points%</code></td><td>Points it gives</td></tr><tr><td><code>%inviterewards_invite_type_id%</code></td><td>Id of the invite type</td></tr><tr><td><code>%inviterewards_invite_type_name%</code></td><td>Name of the invite type</td></tr></tbody></table></div>
+<h2 id="everywhere">Everywhere<a class="anchor" href="#everywhere" aria-label="Link to Everywhere">#</a></h2>
+<div class="table"><table><thead><tr><th>Placeholder</th><th>Description</th></tr></thead><tbody><tr><td><code>%inviterewards_prefix%</code></td><td>The <code>Prefix</code> of <code>lang.yml</code></td></tr></tbody></table></div>
+<h2 id="placeholderapi">PlaceholderAPI <span class="badge" title="Only in Premium">Premium</span><a class="anchor" href="#placeholderapi" aria-label="Link to PlaceholderAPI">#</a></h2>
+<p>With <a href="https://github.com/PlaceholderAPI/PlaceholderAPI" target="_blank" rel="noopener">PlaceholderAPI</a> installed, scoreboards, holograms and other plugins can use:</p>
+<ul>
+<li><code>%inviterewards_player_points%</code></li>
+<li><code>%inviterewards_player_total_invites%</code></li>
+<li><code>%inviterewards_player_code%</code></li>
+<li><code>%inviterewards_player_has_claimed%</code></li>
+<li><code>%inviterewards_player_leaderboard_rank%</code></li>
+<li>The ones of the <a href="#leaderboard">leaderboard</a></li>
+</ul>
+<p>There is nothing to download: the expansion is inside the plugin. You can also use placeholders of other plugins in your messages and actions.</p>
+<div class="callout tip"><strong>Tip</strong><p>The leaderboard ones come from memory. The points, invites, code and claimed ones read the database every time, so do not update a scoreboard with them more often than you need.</p>
+</div>
+</article>
+    <nav class="around" aria-label="Previous and next page"><a class="prev" href="claim-rules-and-anti-alt.html"><small>Previous</small>Claim Rules and Anti-Alt</a><a class="next" href="leaderboard.html"><small>Next</small>Leaderboard</a></nav>
+    <footer>Developed by <a href="https://github.com/IrvingLink" target="_blank" rel="noopener">IrvingLink</a>. Not affiliated with Mojang or Microsoft.</footer>
+  </main>
+  <nav id="contents" aria-label="On this page"><strong>On this page</strong><a class="level-2" href="#player-and-target">Player and target</a><a class="level-2" href="#players">Players</a><a class="level-2" href="#leaderboard">Leaderboard</a><a class="level-2" href="#only-in-the-actions-of-a-reward">Only in the actions of a reward</a><a class="level-2" href="#everywhere">Everywhere</a><a class="level-2" href="#placeholderapi">PlaceholderAPI</a></nav>
+</div>
+<dialog id="search" aria-label="Search docs">
+  <input type="search" placeholder="Search docs" aria-label="Search docs" autocomplete="off" spellcheck="false">
+  <div id="results" aria-live="polite"></div>
+</dialog>
+<script src="search-index.js" defer></script>
+<script src="script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="night">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InviteRewards Docs</title>
+<meta name="description" content="InviteRewards is a referral system for Minecraft servers. Players share a code, their friends claim it, and both get rewards that you create in game.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;500;600;700&family=Pixelify+Sans:wght@600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || 'night' } catch {}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header>
+  <button type="button" id="menu-button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 16 16"><path d="M2 3h12v2H2zM2 7h12v2H2zM2 11h12v2H2z"/></svg></button>
+  <a class="brand" href="index.html"><img src="logo.svg" alt="" width="28" height="28"><span><b>Invite</b><i>Rewards</i></span></a>
+  <span class="version">v1.0</span>
+  <button type="button" id="search-button"><svg viewBox="0 0 16 16"><path d="M4 1h5v2H4zM2 3h2v5H2zM9 3h2v5H9zM4 8h5v2H4zM10 9h2v2h-2zM12 11h2v2h-2z"/></svg><span>Search docs</span><kbd>Ctrl K</kbd></button>
+  <a class="outside" href="https://github.com/irvinglink/InviteRewards" target="_blank" rel="noopener">GitHub</a>
+  <button type="button" id="theme-button" aria-label="Change between dark and light"><svg viewBox="0 0 16 16"><path class="moon" d="M6 1h4v2H8v2H7v4h2v2h4v-1h2v2h-2v2H5v-1H3v-2H2V5h1V3h3z"/><path class="sun" d="M7 0h2v2H7zM5 4h6v1h1v6h-1v1H5v-1H4V5h1zM7 14h2v2H7zM0 7h2v2H0zM14 7h2v2h-2zM2 2h2v2H2zM12 2h2v2h-2zM2 12h2v2H2zM12 12h2v2h-2z"/></svg></button>
+</header>
+<div class="layout">
+  <nav id="menu" aria-label="Pages"><details open><summary>Getting started</summary><a href="index.html" aria-current="page">Overview</a><a href="installation.html">Installation</a><a href="quick-start.html">Quick Start</a><a href="free-vs-premium.html">Free vs Premium</a></details><details open><summary>Rewards</summary><a href="invite-types.html">Invite Types</a><a href="player-codes.html">Player Codes<span class="badge" title="Only in Premium">Premium</span></a><a href="rewards.html">Rewards</a><a href="actions.html">Actions</a><a href="particle-effects.html">Particle Effects<span class="badge" title="Only in Premium">Premium</span></a><a href="importing.html">Importing<span class="badge" title="Only in Premium">Premium</span></a></details><details open><summary>Server</summary><a href="commands-and-permissions.html">Commands and Permissions</a><a href="configuration.html">Configuration</a><a href="claim-rules-and-anti-alt.html">Claim Rules and Anti-Alt</a><a href="placeholders.html">Placeholders</a><a href="leaderboard.html">Leaderboard</a><a href="networks.html">Networks<span class="badge" title="Only in Premium">Premium</span></a></details><details open><summary>Help</summary><a href="troubleshooting.html">Troubleshooting</a><a href="developer-api.html">Developer API</a></details></nav>
+  <main id="content">
+    <p class="group">Getting started</p>
+    <article><h1>InviteRewards</h1>
+<p class="lead"><strong>InviteRewards</strong> is a referral system for Minecraft servers. Players share a code, their friends claim it, and both get rewards that you create in game.</p>
+<p>It comes in two editions, <strong>Free</strong> and <strong>Premium</strong>. Everything marked with <span class="badge" title="Only in Premium">Premium</span> in this wiki needs Premium. See <a href="free-vs-premium.html">Free vs Premium</a>.</p>
+<h2 id="how-it-works">How it works<a class="anchor" href="#how-it-works" aria-label="Link to How it works">#</a></h2>
+<ol>
+<li>A player gets a code with <code>/invitation code default</code> and shares it.</li>
+<li>A friend joins and writes <code>/invitation claim default &lt;code&gt;</code>.</li>
+<li>The <strong>inviter</strong> and the <strong>invited</strong> player get their rewards: points, items and actions.</li>
+<li>When the inviter reaches an amount of invites, they also get a <strong>milestone</strong>.</li>
+</ol>
+<p>If the inviter is offline, the reward waits for them in <code>/invitation pending</code>.</p>
+<h2 id="words-used-in-this-wiki">Words used in this wiki<a class="anchor" href="#words-used-in-this-wiki" aria-label="Link to Words used in this wiki">#</a></h2>
+<div class="table"><table><thead><tr><th>Word</th><th>Meaning</th></tr></thead><tbody><tr><td><strong>Invite type</strong></td><td>A kind of code, such as <code>default</code> or <code>streamer</code>. It decides how its codes work and which rewards they give</td></tr><tr><td><strong>Code</strong></td><td>What a player shares. It always belongs to one player and one invite type</td></tr><tr><td><strong>Inviter</strong></td><td>The owner of the code</td></tr><tr><td><strong>Invited</strong></td><td>The player who claims it</td></tr><tr><td><strong>Reward</strong></td><td>What both sides receive after a claim</td></tr><tr><td><strong>Milestone</strong></td><td>An extra reward for the inviter on reaching an amount of invites</td></tr><tr><td><strong>Action</strong></td><td>One line of a reward, such as <code>[message] Hello</code> or <code>[console] give ...</code></td></tr></tbody></table></div>
+<h2 id="where-to-start">Where to start<a class="anchor" href="#where-to-start" aria-label="Link to Where to start">#</a></h2>
+<ul>
+<li><strong>New here?</strong> <a href="installation.html">Installation</a>, then <a href="quick-start.html">Quick Start</a></li>
+<li><strong>Setting up rewards:</strong> <a href="invite-types.html">Invite Types</a> · <a href="rewards.html">Rewards</a> · <a href="actions.html">Actions</a> · <a href="placeholders.html">Placeholders</a></li>
+<li><strong>Managing the server:</strong> <a href="commands-and-permissions.html">Commands and Permissions</a> · <a href="configuration.html">Configuration</a> · <a href="claim-rules-and-anti-alt.html">Claim Rules and Anti-Alt</a></li>
+<li><strong>Several servers:</strong> <a href="networks.html">Networks</a> <span class="badge" title="Only in Premium">Premium</span></li>
+<li><strong>Something does not work:</strong> <a href="troubleshooting.html">Troubleshooting</a></li>
+<li><strong>Making a plugin:</strong> <a href="developer-api.html">Developer API</a></li>
+</ul>
+</article>
+    <nav class="around" aria-label="Previous and next page"><span></span><a class="next" href="installation.html"><small>Next</small>Installation</a></nav>
+    <footer>Developed by <a href="https://github.com/IrvingLink" target="_blank" rel="noopener">IrvingLink</a>. Not affiliated with Mojang or Microsoft.</footer>
+  </main>
+  <nav id="contents" aria-label="On this page"><strong>On this page</strong><a class="level-2" href="#how-it-works">How it works</a><a class="level-2" href="#words-used-in-this-wiki">Words used in this wiki</a><a class="level-2" href="#where-to-start">Where to start</a></nav>
+</div>
+<dialog id="search" aria-label="Search docs">
+  <input type="search" placeholder="Search docs" aria-label="Search docs" autocomplete="off" spellcheck="false">
+  <div id="results" aria-live="polite"></div>
+</dialog>
+<script src="search-index.js" defer></script>
+<script src="script.js" defer></script>
+</body>
+</html>

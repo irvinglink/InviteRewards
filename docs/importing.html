@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="night">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Importing from a File · InviteRewards</title>
+<meta name="description" content="You can write invite types and rewards in a file instead of using the menus. It is faster when there are many, and an AI can write the file for you.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;500;600;700&family=Pixelify+Sans:wght@600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || 'night' } catch {}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header>
+  <button type="button" id="menu-button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 16 16"><path d="M2 3h12v2H2zM2 7h12v2H2zM2 11h12v2H2z"/></svg></button>
+  <a class="brand" href="index.html"><img src="logo.svg" alt="" width="28" height="28"><span><b>Invite</b><i>Rewards</i></span></a>
+  <span class="version">v1.0</span>
+  <button type="button" id="search-button"><svg viewBox="0 0 16 16"><path d="M4 1h5v2H4zM2 3h2v5H2zM9 3h2v5H9zM4 8h5v2H4zM10 9h2v2h-2zM12 11h2v2h-2z"/></svg><span>Search docs</span><kbd>Ctrl K</kbd></button>
+  <a class="outside" href="https://github.com/irvinglink/InviteRewards" target="_blank" rel="noopener">GitHub</a>
+  <button type="button" id="theme-button" aria-label="Change between dark and light"><svg viewBox="0 0 16 16"><path class="moon" d="M6 1h4v2H8v2H7v4h2v2h4v-1h2v2h-2v2H5v-1H3v-2H2V5h1V3h3z"/><path class="sun" d="M7 0h2v2H7zM5 4h6v1h1v6h-1v1H5v-1H4V5h1zM7 14h2v2H7zM0 7h2v2H0zM14 7h2v2h-2zM2 2h2v2H2zM12 2h2v2h-2zM2 12h2v2H2zM12 12h2v2h-2z"/></svg></button>
+</header>
+<div class="layout">
+  <nav id="menu" aria-label="Pages"><details open><summary>Getting started</summary><a href="index.html">Overview</a><a href="installation.html">Installation</a><a href="quick-start.html">Quick Start</a><a href="free-vs-premium.html">Free vs Premium</a></details><details open><summary>Rewards</summary><a href="invite-types.html">Invite Types</a><a href="player-codes.html">Player Codes<span class="badge" title="Only in Premium">Premium</span></a><a href="rewards.html">Rewards</a><a href="actions.html">Actions</a><a href="particle-effects.html">Particle Effects<span class="badge" title="Only in Premium">Premium</span></a><a href="importing.html" aria-current="page">Importing<span class="badge" title="Only in Premium">Premium</span></a></details><details open><summary>Server</summary><a href="commands-and-permissions.html">Commands and Permissions</a><a href="configuration.html">Configuration</a><a href="claim-rules-and-anti-alt.html">Claim Rules and Anti-Alt</a><a href="placeholders.html">Placeholders</a><a href="leaderboard.html">Leaderboard</a><a href="networks.html">Networks<span class="badge" title="Only in Premium">Premium</span></a></details><details open><summary>Help</summary><a href="troubleshooting.html">Troubleshooting</a><a href="developer-api.html">Developer API</a></details></nav>
+  <main id="content">
+    <p class="group">Rewards</p>
+    <article><h1>Importing from a File <span class="badge" title="Only in Premium">Premium</span></h1>
+<p class="lead">You can write invite types and rewards in a file instead of using the menus. It is faster when there are many, and an AI can write the file for you.</p>
+<h2 id="steps">Steps<a class="anchor" href="#steps" aria-label="Link to Steps">#</a></h2>
+<ol>
+<li>Open <code>plugins/InviteRewards/imports/example.yml</code>. It explains the whole format.</li>
+<li>Write your own file in the same folder, for example <code>youtubers.yml</code>. To use an AI, send it the whole example and tell it what you want.</li>
+<li>Run <code>/inviterewards import youtubers</code>.</li>
+</ol>
+<p>The file is checked first. If something is wrong, the command says where, and <strong>nothing is imported</strong>.</p>
+<div class="callout caution"><strong>Caution</strong><p>Read the <code>[console]</code> commands before importing a file that you did not write. They run with every permission.</p>
+</div>
+<h2 id="example">Example<a class="anchor" href="#example" aria-label="Link to Example">#</a></h2>
+<div class="code"><button type="button" class="copy">Copy</button><pre tabindex="0"><code><span class="key">invite-types</span>:
+  <span class="key">youtuber</span>:
+    <span class="key">name</span>: <span class="str">&quot;YouTuber&quot;</span>
+    <span class="key">icon</span>: <span class="str">&quot;RED_DYE&quot;</span>
+    <span class="key">codes</span>: <span class="str">&quot;manual&quot;</span>
+    <span class="key">max-codes</span>: 1
+    <span class="key">rewards</span>:
+      - <span class="key">name</span>: <span class="str">&quot;YouTuber&quot;</span>
+        <span class="key">icon</span>: <span class="str">&quot;DIAMOND&quot;</span>
+        <span class="key">inviter</span>:
+          <span class="key">points</span>: 25
+          <span class="key">items</span>:
+            - <span class="str">&quot;DIAMOND 2&quot;</span>
+          <span class="key">actions</span>:
+            - <span class="str">&quot;[message] &amp;c%inviterewards_target_name% &amp;7joined with your code!&quot;</span>
+        <span class="key">invited</span>:
+          <span class="key">points</span>: 10
+          <span class="key">items</span>:
+            - <span class="key">material</span>: <span class="str">&quot;IRON_SWORD&quot;</span>
+              <span class="key">name</span>: <span class="str">&quot;&amp;cFan sword&quot;</span>
+              <span class="key">lore</span>:
+                - <span class="str">&quot;&amp;7Thanks for joining&quot;</span>
+              <span class="key">enchantments</span>:
+                <span class="key">sharpness</span>: 2
+        <span class="key">milestones</span>:
+          <span class="key">5</span>:
+            <span class="key">points</span>: 50
+            <span class="key">actions</span>:
+              - <span class="str">&quot;[broadcast] &amp;c%inviterewards_player_name% &amp;7reached 5 invites!&quot;</span>
+
+<span class="com"># Rewards for types that already exist, or &quot;all&quot; for every type</span>
+<span class="key">rewards</span>:
+  - <span class="key">invite-type</span>: <span class="str">&quot;default&quot;</span>
+    <span class="key">name</span>: <span class="str">&quot;Welcome kit&quot;</span>
+    <span class="key">invited</span>:
+      <span class="key">items</span>:
+        - <span class="str">&quot;BREAD 16&quot;</span></code></pre></div>
+<h2 id="options-of-a-type">Options of a type<a class="anchor" href="#options-of-a-type" aria-label="Link to Options of a type">#</a></h2>
+<p>All of them are optional.</p>
+<div class="table"><table><thead><tr><th>Option</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>name</code></td><td>The id</td><td>Name shown to players</td></tr><tr><td><code>icon</code></td><td><code>PAPER</code></td><td>Material</td></tr><tr><td><code>enabled</code></td><td><code>true</code></td><td></td></tr><tr><td><code>codes</code></td><td><code>manual</code></td><td><code>manual</code> or <code>automatic</code></td></tr><tr><td><code>max-codes</code></td><td><code>1</code></td><td>Active codes of each player, 1 to 100. Only for manual codes</td></tr><tr><td><code>claims</code></td><td><code>true</code></td><td><code>false</code> = nobody can claim its codes</td></tr><tr><td><code>case-sensitive</code></td><td>From <code>config.yml</code></td><td></td></tr><tr><td><code>segments</code>, <code>segment-length</code></td><td>From <code>config.yml</code></td><td>Format of the automatic codes, 1 to 5 parts of 3 to 10</td></tr><tr><td><code>owner-permission</code></td><td><code>inviterewards.type.&lt;id&gt;</code> for manual codes</td><td><code>&quot;none&quot;</code> = not needed</td></tr><tr><td><code>creator-permission</code></td><td><code>inviterewards.code.create.&lt;id&gt;</code></td><td><code>&quot;none&quot;</code> = not needed</td></tr><tr><td><code>rewards</code></td><td>—</td><td>List of rewards</td></tr></tbody></table></div>
+<p>The id can have lowercase letters, numbers and <code>_</code>, up to 32 characters.</p>
+<h2 id="options-of-a-reward">Options of a reward<a class="anchor" href="#options-of-a-reward" aria-label="Link to Options of a reward">#</a></h2>
+<div class="table"><table><thead><tr><th>Option</th><th>Description</th></tr></thead><tbody><tr><td><code>invite-type</code></td><td>Only in the <code>rewards</code> section at the end, where it is <strong>required</strong>: the id of a type, or <code>all</code></td></tr><tr><td><code>name</code>, <code>icon</code>, <code>enabled</code></td><td>How it looks, and whether it works</td></tr><tr><td><code>inviter</code>, <code>invited</code></td><td>Each one with <code>points</code>, <code>items</code> and <code>actions</code></td></tr><tr><td><code>milestones</code></td><td>The key is the amount of invites. Each one with <code>name</code>, <code>icon</code>, <code>enabled</code>, <code>points</code>, <code>items</code> and <code>actions</code></td></tr></tbody></table></div>
+<p>Limits: 27 items and 45 actions on each side or milestone, and 1 to 64 of each item.</p>
+<h2 id="if-the-type-already-exists">If the type already exists<a class="anchor" href="#if-the-type-already-exists" aria-label="Link to If the type already exists">#</a></h2>
+<p>Nothing changes unless you add <code>replace</code>:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre tabindex="0"><code>/inviterewards import youtubers replace</code></pre></div>
+<ul>
+<li>The settings of the type are replaced. The ones that the file does not have go back to their default.</li>
+<li>Its rewards are replaced only if the file has <code>rewards</code> for it.</li>
+<li>The codes of the players are kept.</li>
+<li>Rewards that were pending from the old ones are lost.</li>
+</ul>
+<p>Rewards of the <code>rewards</code> section that already exist with the same content are skipped.</p>
+</article>
+    <nav class="around" aria-label="Previous and next page"><a class="prev" href="particle-effects.html"><small>Previous</small>Particle Effects</a><a class="next" href="commands-and-permissions.html"><small>Next</small>Commands and Permissions</a></nav>
+    <footer>Developed by <a href="https://github.com/IrvingLink" target="_blank" rel="noopener">IrvingLink</a>. Not affiliated with Mojang or Microsoft.</footer>
+  </main>
+  <nav id="contents" aria-label="On this page"><strong>On this page</strong><a class="level-2" href="#steps">Steps</a><a class="level-2" href="#example">Example</a><a class="level-2" href="#options-of-a-type">Options of a type</a><a class="level-2" href="#options-of-a-reward">Options of a reward</a><a class="level-2" href="#if-the-type-already-exists">If the type already exists</a></nav>
+</div>
+<dialog id="search" aria-label="Search docs">
+  <input type="search" placeholder="Search docs" aria-label="Search docs" autocomplete="off" spellcheck="false">
+  <div id="results" aria-live="polite"></div>
+</dialog>
+<script src="search-index.js" defer></script>
+<script src="script.js" defer></script>
+</body>
+</html>

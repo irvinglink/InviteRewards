@@ -1,7 +1,7 @@
 # InviteRewards 🏆
 
 ![Version](https://img.shields.io/badge/version-1.0--RELEASE-blue)
-![Platform](https://img.shields.io/badge/platform-Spigot%20%7C%20Paper%201.16.5%20--%2026.x-green)
+![Platform](https://img.shields.io/badge/platform-Spigot%20%7C%20Paper%20%7C%20Folia%201.16.5%20--%2026.x-green)
 ![Language](https://img.shields.io/badge/language-Kotlin-purple)
 ![License](https://img.shields.io/badge/license-Proprietary-red)
 
@@ -58,6 +58,7 @@
 | | |
 | :--- | :--- |
 | **Minecraft** | 1.16.5 to 26.x (tested on Paper 1.16.5, 1.20.6, 1.21.11, 26.1.2 and 26.4.1) |
+| **Folia** | Supported (tested on 1.21.11 and 26.3). Vault, PlaceholderAPI and the plugins of your `[console]` commands must support it too |
 | **Java** | The one your server needs, 8 or newer |
 | **Optional** | Vault, PlaceholderAPI (Premium) |
 
@@ -128,6 +129,7 @@ If a type already exists, nothing changes unless you add `replace`. Then its set
 | `[console] <command>` | Run a command from the console |
 | `[player] <command>` | Make the player run a command |
 | `[sound] <name>\|<volume>\|<pitch>` | Play a sound |
+| `[money] <amount>` | Give money to the player. Needs Vault and an economy plugin; without them the reward stays pending |
 | `[title] <title> subtitle: <subtitle>` 💎 | Show a title and subtitle |
 | `[action_bar] <text>` 💎 | Show a text above the hotbar |
 | `[particle] effect:<effect> ...` 💎 | Show an animated particle effect, see below |
@@ -136,6 +138,7 @@ If a type already exists, nothing changes unless you add `replace`. Then its set
 ```yaml
 - "[message] &aThanks for inviting &e%inviterewards_target_name%"
 - "[console] give %inviterewards_player_name% diamond 1"
+- "[money] 500"
 - "[sound] ENTITY_PLAYER_LEVELUP|1.0|1.2"
 - "[title] &6Reward! subtitle: &eEnjoy it"
 - "[particle] effect:HELIX particle:DUST color:#AA00FF from:0 to:2.1 turns:3"
@@ -303,6 +306,16 @@ val top = api.getLeaderboard(10)
 ```
 
 The methods that return a `CompletableFuture` read the database: do not block the main thread waiting for them.
+
+---
+
+## 🏗️ Building
+
+```bash
+mvn package
+```
+
+Both jars are created in the `target/` folder of the project. It has three modules: `invite-rewards-core` (shared code), `invite-rewards-free` and `invite-rewards-premium`.
 
 ---
 
